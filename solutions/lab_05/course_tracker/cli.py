@@ -12,7 +12,7 @@ from contextlib import contextmanager
 
 @contextmanager
 def timer():
-    """Контекстный менеджер для замера времени выполнения кода."""
+    """Контекстный менеджер для замера времени выполнения кода"""
     start = time.time()
     print("Выполнение...")
     try:
@@ -29,10 +29,10 @@ def main():
     tracker = CourseTracker()
 
     # Загружаем данные, если файл есть
-    if os.path.exists(DATA_FILE):
+    if os.path.exists(DATA_FILE) and os.path.getsize(DATA_FILE) > 0:
         tracker.load(DATA_FILE)
 
-    print("CourseTracker 1.0. Введите 'help' для справки.")
+    print("CourseTracker 1.0. Введите 'help' для справки")
 
     while True:
         try:
@@ -48,7 +48,7 @@ def main():
         try:
             parts = shlex.split(line)
         except ValueError:
-            print("Ошибка в кавычках.")
+            print("Ошибка в кавычках")
             continue
 
         command = parts[0].lower()
