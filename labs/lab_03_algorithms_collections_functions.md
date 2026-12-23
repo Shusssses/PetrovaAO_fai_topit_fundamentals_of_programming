@@ -259,7 +259,7 @@ students = {
 - `classify(score)` — текстовая категория результата;
 - `student_summary(name, results)` — словарь с итогами одного студента;
 - `group_summary(students)` — общая статистика группы;
-- `find_top_students(students)` — список студентов с наибольшим средним результатом;
+- `find_topstudents(students)` — список студентов с наибольшим средним результатом;
 - `format_report(student_data, group_data)` — итоговый текстовый отчет.
 
 ### Требования к поведению

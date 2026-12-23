@@ -59,7 +59,7 @@ def student_summary(name: str, results: list[int]) -> dict:
     }
 
 
-def find_top_students(students: dict) -> list[str]:
+def find_topstudents(students: dict) -> list[str]:
     """Возвращает список студентов с наибольшим средним результатом.
     Не изменяет исходный словарь. Студенты без результатов игнорируются.
     """
@@ -91,7 +91,7 @@ def group_summary(students: dict) -> dict:
     """
     if not students:
         return {
-            "total_students": 0,
+            "totalstudents": 0,
             "group_mean": None,
             "category_counts": {
                 "отличный": 0,

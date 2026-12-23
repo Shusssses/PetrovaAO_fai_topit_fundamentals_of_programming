@@ -164,7 +164,7 @@ Python ищет имя сверху вниз (L -> E -> G -> B) и остана�
 | `maximum(values)`                         | `list[float]`          | `float` или `None`    | Пустой список -> `None`                                                                                  |
 | `classify(score)`                         | `float` (0–100)        | `str`                 | Вне диапазона -> «недостаточный». Границы: 60, 75, 90                                                    |
 | `student_summary(name, results)`          | `str`, `list[int]`     | `dict`                | Пустой список -> числовые поля `None`, категория «нет данных»                                            |
-| `find_top_students(students)`             | `dict[str, list[int]]` | `list[str]`           | Пустой словарь -> `[]`. Игнорирует студентов без результатов. Возвращает список, если лидеров несколько. |
+| `find_topstudents(students)`             | `dict[str, list[int]]` | `list[str]`           | Пустой словарь -> `[]`. Игнорирует студентов без результатов. Возвращает список, если лидеров несколько. |
 | `group_summary(students)`                 | `dict[str, list[int]]` | `dict`                | Пустой словарь -> нулевая статистика, `group_mean = None`. Не изменяет исходный словарь.                 |
 | `format_report(student_data, group_data)` | `list[dict]`, `dict`   | `str`                 | Всегда возвращает отформатированную строку, корректно обрабатывает `None` в полях.                       |
 
@@ -175,8 +175,8 @@ Python ищет имя сверху вниз (L -> E -> G -> B) и остана�
 | `mean`, `minimum`, `maximum` | Базовые агрегаты без встроенных функций | —                                        |
 | `classify`                   | Перевод числа в категорию               | —                                        |
 | `student_summary`            | Сборка итогов одного студента           | `mean`, `minimum`, `maximum`, `classify` |
-| `find_top_students`          | Поиск лидеров группы                    | `mean`                                   |
-| `group_summary`              | Сводная статистика группы               | `mean`, `classify`, `find_top_students`  |
+| `find_topstudents`          | Поиск лидеров группы                    | `mean`                                   |
+| `group_summary`              | Сводная статистика группы               | `mean`, `classify`, `find_topstudents`  |
 | `format_report`              | Форматирование вывода                   | —                                        |
 
 *Оценка сложности построения общей статистики*

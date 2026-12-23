@@ -44,7 +44,9 @@ class Student:
             raise ValueError("name cannot be empty")
         self._student_id = student_id
         self._name = name
-        self._submissions: List[Submission] = []
+        self.submissions
+
+: List[Submission] = []
 
     @property
     def student_id(self) -> str:
@@ -57,14 +59,22 @@ class Student:
     @property
     def submissions(self) -> tuple:
         # Возвращает копию списка попыток в виде кортежа.
-        return tuple(self._submissions)
+        return tuple(self.submissions
+
+)
 
     @property
     def average_score(self) -> float:
         # Средний балл по всем попыткам. 0.0, если попыток нет
-        if not self._submissions:
+        if not self.submissions
+
+:
             return 0.0
-        return sum(s.score for s in self._submissions) / len(self._submissions)
+        return sum(s.score for s in self.submissions
+
+) / len(self.submissions
+
+)
 
     def add_submission(self, submission: Submission) -> None:
         # Добавляет попытку сдачи. Проверяет, что это попытка данного студента
@@ -73,24 +83,34 @@ class Student:
                 f"Submission for {submission.student_id!r} "
                 f"cannot be added to student {self._student_id!r}"
             )
-        self._submissions.append(submission)
+        self.submissions
+
+.append(submission)
 
     def best_score(self, laboratory_id: str) -> Optional[float]:
         # Лучший балл по конкретной лабораторной. None, если попыток не было
-        scores = [s.score for s in self._submissions if s.laboratory_id == laboratory_id]
+        scores = [s.score for s in self.submissions
+
+ if s.laboratory_id == laboratory_id]
         return max(scores) if scores else None
 
     def __len__(self) -> int:
         # Количество попыток сдачи
-        return len(self._submissions)
+        return len(self.submissions
+
+)
 
     def __iter__(self):
         # Обход по попыткам сдачи
-        return iter(self._submissions)
+        return iter(self.submissions
+
+)
 
     def __str__(self) -> str:
         # Человекочитаемое представление
-        return f"Студент {self._name} ({self._student_id}), попыток: {len(self._submissions)}"
+        return f"Студент {self._name} ({self._student_id}), попыток: {len(self.submissions
+
+)}"
 
     def __repr__(self) -> str:
         # Отладочное представление
@@ -120,17 +140,25 @@ class Course:
         if not course_id:
             raise ValueError("course_id cannot be empty")
         self._course_id = course_id
-        self._students: dict[str, Student] = {}
+        self.students
+
+: dict[str, Student] = {}
 
     def add_student(self, student: Student):
         #Регистрирует студента в курсе
-        if student.student_id in self._students:
+        if student.student_id in self.students
+
+:
             raise ValueError(f"Student {student.student_id!r} already registered")
-        self._students[student.student_id] = student
+        self.students
+
+[student.student_id] = student
 
     def get_student(self, student_id: str):
         # Возвращает студента по ID или None
-        return self._students.get(student_id)
+        return self.students
+
+.get(student_id)
 
     def submit(self, submission: Submission):
         # Добавляет попытку сдачи нужному студенту
@@ -142,7 +170,9 @@ class Course:
     def top_students(self, limit: int = 3) -> list:
         # Возвращает топ-N студентов по среднему баллу
         sorted_students = sorted(
-            self._students.values(),
+            self.students
+
+.values(),
             key=lambda s: s.average_score,
             reverse=True
         )
@@ -150,18 +180,26 @@ class Course:
 
     def __contains__(self, student_id: str) -> bool:
         # Проверка, зарегистрирован ли студент
-        return student_id in self._students
+        return student_id in self.students
+
+
 
     def __len__(self) -> int:
         # Количество студентов в курсе
-        return len(self._students)
+        return len(self.students
+
+)
 
     def __iter__(self):
         # Обход по студентам
-        return iter(self._students.values())
+        return iter(self.students
+
+.values())
 
     def __repr__(self) -> str:
-        return f"Course({self._course_id!r}, students={len(self._students)})"
+        return f"Course({self._course_id!r}, students={len(self.students
+
+)})"
 
 if __name__ == "__main__":
     print("--- Создание курса и студентов ---")

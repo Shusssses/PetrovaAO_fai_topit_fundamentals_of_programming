@@ -93,7 +93,9 @@ classDiagram
     class Student {
         -str _student_id
         -str _name
-        -list _submissions
+        -list submissions
+
+
         +student_id* str
         +name* str
         +submissions* tuple
